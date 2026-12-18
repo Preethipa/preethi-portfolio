@@ -1,109 +1,5 @@
 import React, { useState } from "react";
-
-type SkillLevel = "Core" | "Practical";
-
-interface StackSkill {
-  name: string;
-  level: SkillLevel;
-}
-
-interface StackCard {
-  id: string;
-  label: string;
-  description: string;
-  skills: StackSkill[];
-}
-
-const stackCards: StackCard[] = [
-  {
-    id: "frontend",
-    label: "Frontend",
-    description: "UI architecture, state, and responsive design",
-    skills: [
-      { name: "React.js", level: "Core" },
-      { name: "JavaScript (ES6+)", level: "Core" },
-      { name: "Material UI (MUI)", level: "Core" },
-      { name: "Redux / Redux Toolkit", level: "Core" },
-      { name: "HTML5 & CSS3", level: "Core" },
-      { name: "Responsive UI", level: "Core" },
-      { name: "TypeScript", level: "Practical" },
-      { name: "RTK Query Caching", level: "Practical" },
-      { name: "Context API", level: "Practical" },
-      { name: "Tailwind CSS", level: "Practical" },
-      { name: "Bootstrap", level: "Practical" },
-      { name: "Recharts", level: "Practical" },
-      { name: "Framer Motion", level: "Practical" },
-    ],
-  },
-  {
-    id: "backend",
-    label: "Backend & APIs",
-    description: "REST services, auth, and integration",
-    skills: [
-      { name: "REST API Integration", level: "Core" },
-      { name: "JSON", level: "Core" },
-      { name: "Node.js", level: "Practical" },
-      { name: "Express.js", level: "Practical" },
-      { name: "JWT Authentication", level: "Practical" },
-      { name: "Middleware & RBAC", level: "Practical" },
-      { name: "Zod Validation", level: "Practical" },
-      { name: "XML", level: "Practical" },
-    ],
-  },
-  {
-    id: "database",
-    label: "Databases",
-    description: "Relational queries and NoSQL schemas",
-    skills: [
-      { name: "SQL / SQL Server", level: "Core" },
-      { name: "Data Validation", level: "Core" },
-      { name: "SSMS", level: "Practical" },
-      { name: "Azure Data Studio", level: "Practical" },
-      { name: "MongoDB", level: "Practical" },
-      { name: "Mongoose", level: "Practical" },
-    ],
-  },
-  {
-    id: "ai",
-    label: "AI-Assisted Dev",
-    description: "GenAI workflows and code verification",
-    skills: [
-      { name: "Claude / Claude Code", level: "Core" },
-      { name: "AI Code Review & Testing", level: "Core" },
-      { name: "ChatGPT", level: "Practical" },
-      { name: "Prompt Design", level: "Practical" },
-    ],
-  },
-  {
-    id: "tools",
-    label: "Cloud & Tools",
-    description: "Deployment, version control, and debugging",
-    skills: [
-      { name: "Git & GitHub", level: "Core" },
-      { name: "Postman", level: "Core" },
-      { name: "VS Code", level: "Core" },
-      { name: "Microsoft Azure", level: "Practical" },
-      { name: "Vite & npm", level: "Practical" },
-      { name: "ngrok", level: "Practical" },
-      { name: "Netlify / Render", level: "Practical" },
-    ],
-  },
-  {
-    id: "practices",
-    label: "Engineering Practices",
-    description: "Delivery, quality, testing, and team collaboration",
-    skills: [
-      { name: "Debugging & Support", level: "Core" },
-      { name: "Performance Optimization", level: "Core" },
-      { name: "Code Reviews", level: "Core" },
-      { name: "Vitest", level: "Practical" },
-      { name: "React Testing Library", level: "Practical" },
-      { name: "Functional & API Testing", level: "Practical" },
-      { name: "Agile / Scrum", level: "Practical" },
-      { name: "Developer Mentoring", level: "Practical" },
-    ],
-  },
-];
+import { skillCategories, type SkillLevel } from "../data/skills";
 
 export const Skills: React.FC = () => {
   const [levelFilter, setLevelFilter] = useState<"All" | SkillLevel>("All");
@@ -123,9 +19,9 @@ export const Skills: React.FC = () => {
             Technical Stack
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-    Technologies and tools I use to build responsive React interfaces, scalable
-    MERN APIs, and Azure-deployed enterprise modules.
-  </p>
+            Technologies and tools I use to build responsive React interfaces,
+            scalable MERN APIs, and Azure-deployed enterprise modules.
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -167,11 +63,11 @@ export const Skills: React.FC = () => {
 
       {/* Responsive Card Grid: Equal height across all rows */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 auto-rows-fr">
-        {stackCards.map((card) => {
+        {skillCategories.map((card) => {
           const filtered =
             levelFilter === "All"
-              ? card.skills
-              : card.skills.filter((s) => s.level === levelFilter);
+              ? card.items
+              : card.items.filter((s) => s.level === levelFilter);
 
           if (filtered.length === 0) return null;
 
@@ -198,7 +94,7 @@ export const Skills: React.FC = () => {
                 </span>
               </div>
 
-              {/* Core & Practical Sections (pinned to top) */}
+              {/* Core & Practical Sections */}
               <div className="space-y-4">
                 {(levelFilter === "All" || levelFilter === "Core") &&
                   coreItems.length > 0 && (

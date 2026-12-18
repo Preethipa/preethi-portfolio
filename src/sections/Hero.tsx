@@ -62,15 +62,15 @@ export const Hero: React.FC = () => {
             >
               Contact Me
             </Button>
-            <Button
-              variant="outlined"
-              href="/resume.pdf"
-              download="Preethi_Rajavel_Resume.pdf"
-              startIcon={<DownloadIcon />}
-              className="normal-case px-4 py-2.5 rounded-xl border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium"
-            >
-              Resume
-            </Button>
+          <Button
+  variant="outlined"
+  href="/Preethi_Rajavelu_Resume.pdf"
+  download="Preethi_Rajavelu_Resume.pdf"
+  startIcon={<DownloadIcon />}
+  className="normal-case px-4 py-2.5 rounded-xl border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-medium"
+>
+  Resume
+</Button>
           </div>
 
           <div className="flex items-center gap-2">

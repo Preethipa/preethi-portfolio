@@ -46,7 +46,7 @@ export const Navbar: React.FC = () => {
             href="#home"
             className="flex items-center gap-2.5 no-underline text-slate-900 dark:text-white"
           >
-            <span className="h-8 w-8 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
               P
             </span>
             <span className="text-sm sm:text-base font-bold tracking-tight">
@@ -59,8 +59,7 @@ export const Navbar: React.FC = () => {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors no-underline"
-              >
+                className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors dark:text-slate-300 dark:hover:text-indigo-400"              >
                 {link.label}
               </a>
             ))}

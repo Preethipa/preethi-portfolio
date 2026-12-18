@@ -6,8 +6,7 @@ export const profile = {
   tagline:
     "Nearly 3 years of experience building and maintaining enterprise ERP and WMS applications, with hands-on skills in full-stack MERN development.",
   location: "Perungudi, Chennai",
-  availability: "Immediate Joiner · Full-time · Hybrid (Chennai) / Remote",
-  phone: "+91 9363642606",
+availability: "Immediate Joiner · Full-time · Chennai (Onsite / Hybrid / Remote / Relocation)",  phone: "+91 9363642606",
   email: "preethirajavel06@gmail.com",
   github: "https://github.com/preethipa",
   linkedin: "https://linkedin.com/in/preethi-profile",
